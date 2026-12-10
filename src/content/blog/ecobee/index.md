@@ -1,12 +1,13 @@
 ---
-title: Breaking Into a Thermostat
-description: Getting root access to an EcoBee smart thermostat.
-longDescription: Getting root access to an EcoBee smart thermostat. 
+title: Spotify on Thrift-Store Thermostat
+description: Getting root access just to install Spotify on a thermostat.
+longDescription: Getting root access to an EcoBee smart thermostat just to install spotify on it. 
 pubDate: 2026-10-14T12:30:00Z
-heroImage: ./ecobee_nand_2.jpg
+heroImage: ./Thermodeck.jpg
 tags: [U-Boot, ARM, UART, Linux]
 links:
     - { label: AlmostFrii NAND Reader, url: https://github.com/MCMANIRX/AlmostFrii}
+    - { label: Thermodeck Github, url: https://github.com/Brisk4t/ThermoDeck}
 ---
 
 # I'm a Raccoon 
@@ -207,7 +208,7 @@ tmp     var     bin     dev     home    lib     opt
 root    sys     usr
 ```
 
-# The Final Stretch 
+# The Final Stretch (Sorta)
 
 Now all that was left was to edit `/mnt/etc/inittab`
 
@@ -226,6 +227,35 @@ ttyAM0::respawn:-/bin/sh # Uncomment this
 
 ![Root Shell](./success.png)
 
-Now I can sleep well, knowing that I have successfully broken into a 20 year old ARM device that can't run most browsers!
+But here's the catch: 
+
+# So it can't actually run Spotify....
+
+After all this, I finally learned that no existing spotify binary can be run on this relic. **Great. So we have to do this the hard way.**
+
+
+Spotify provides a developer API thats allows you to call track information, play/pause and volume endpoints. Basically anything that you can do with Spotify Connect.
+
+All the EcoBee needs is a light client that calls this API. Now that the hard part is over, might as well make Claude do it.
+
+While I (read: the clanker) was at it, to make this ordeal slightly more justifiable, I also added a Home Assistant control page so that I can control the lights in the house.
+
+
+<p align="center">
+  <img src="https://github.com/Brisk4t/ThermoDeck/raw/main/images/ThermoDeck%20Spotify.png" alt="ThermoDeck Spotify Page" width="300">
+  <img src="https://github.com/Brisk4t/ThermoDeck/raw/main/images/ThermoDeck%20HA.png" alt="ThermoDeck Home Assistant Page" width="300">
+  </br><strong>That's actually surprisingly good....</strong>
+</p>
+
+
+Of course there was the slight issue of pages not switching which did need some old-fashion *meatbag debugging* but hey, better than me having to write inline HTML.
+
+# Finally
+
+![Thermodeck](./Thermodeck.png)
+
+Now I can sleep well, knowing that I have successfully broken into a 20 year old ARM device that can't run most browsers but can at least change songs and control home assistant!
+
+**Smells like a win!**
 
 *I need to touch grass.*
