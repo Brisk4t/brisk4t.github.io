@@ -3,7 +3,7 @@ title: ESP-MLIR
 description: Making an Xtensa SIMD Assembly Compiler in MLIR.
 longDescription: Making an Xtensa SIMD Assembly Compiler in MLIR.
 pubDate: 2026-12-09T12:30:00Z
-heroImage: https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/raw/main/images/MLIRESP.png
+heroImage: https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/main/images/MLIRESP.png
 tags: [MLIR, Compilers, AI, ESP32]
 links:
   - {label: ESP-MLIR Github, url: https://github.com/Brisk4t/ESP-MLIR}
@@ -18,7 +18,7 @@ ESP-MLIR
 <sub>An MLIR compiler that generates ESP32-S3 vector PIE kernels.
 
 
-![MLIRESP](https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/raw/main/images/MLIRESP.png)
+![MLIRESP](https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/main/images/MLIRESP.png)
 
 
 </div>
@@ -98,7 +98,7 @@ Against hand written kernels the MLIR-generated assembly handily beats every ope
 
 More optimized MLIR kernels might fare better, however I'm leaning toward adding Torch-MLIR support so that kernels themselves don't need to be written in MLIR dialects.
 
-![Speedup](https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/raw/main/images/Benchmarker.png)
+![Speedup](https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/main/images/Benchmarker.png)
 
 ## Getting Started
 
