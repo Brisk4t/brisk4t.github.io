@@ -7,6 +7,7 @@ heroImage: https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/main/images/MLIRES
 tags: [MLIR, Compilers, AI, ESP32]
 links:
   - {label: ESP-MLIR Github, url: https://github.com/Brisk4t/ESP-MLIR}
+  - {label: Whistle-ESP32 Github, url: https://github.com/andrisgauracs/whistle-esp32}
 pinned: true
 ---
 
@@ -23,6 +24,7 @@ ESP-MLIR
 
 </div>
 
+
 <div align="center">
 
 <a href="https://www.espressif.com/"><img src="https://img.shields.io/badge/Espressif-E7352C.svg?style=for-the-badge&amp;logo=espressif&amp;logoColor=white&amp;logoSize=auto" alt="Espressif"></a> <a href="https://llvm.org/"><img src="https://img.shields.io/badge/LLVM-262D3A.svg?style=for-the-badge&amp;logo=llvm&amp;logoColor=white&amp;logoSize=auto" alt="LLVM"></a> <a href="https://mlir.llvm.org/"><img src="https://img.shields.io/badge/MLIR-1B466C.svg?style=for-the-badge&amp;logoSize=auto" alt="MLIR"></a> <img src="https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white&logoSize=auto" alt="C++"/>  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3776AB.svg?style=for-the-badge&amp;logo=python&amp;logoColor=ffdd54&amp;logoSize=auto" alt="Python"></a>
@@ -32,6 +34,8 @@ The ESP32-S3 has vector SIMD instructions for DSP / ML workloads but they are no
 **ESP-MLIR** aims to bridge the gap between the vendor-specific assembly instructions and higher level code (just MLIR dialects right now) by emitting .S and .h files that can be imported into programs with bespoke kernel op requirements. 
 
 </div>
+
+::github{repo="Brisk4t/ESP-MLIR"}
 
 # What are these words?
 
@@ -99,17 +103,3 @@ Against hand written kernels the MLIR-generated assembly handily beats every ope
 More optimized MLIR kernels might fare better, however I'm leaning toward adding Torch-MLIR support so that kernels themselves don't need to be written in MLIR dialects.
 
 ![Speedup](https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/main/images/Benchmarker.png)
-
-## Getting Started
-
-The compiler can output two files:
-
-- `ee_kernels.S`: the kernels, as assembly the ESP-IDF toolchain accepts
-- `ee_kernels.h`: their C declarations, with each buffer's shape
-
-```text
-compiler/      the MLIR compiler: kernel builders → passes → .S and .h
-benchmarker/   ESP-IDF firmware that checks and times the kernels on a board
-```
-
-To start benchmarking things, you will need an ESP32-S3, preferably an **N16R8** (16MB QSPI flash and 8MB PSRAM) if you also plan on running a small STT transformer model on it. 
