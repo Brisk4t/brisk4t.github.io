@@ -1,7 +1,6 @@
 ---
 title: ESP-MLIR
 description: Making an Xtensa SIMD Assembly Compiler in MLIR.
-longDescription: Making an Xtensa SIMD Assembly Compiler in MLIR.
 pubDate: 2026-12-09T12:30:00Z
 heroImage: https://raw.githubusercontent.com/Brisk4t/ESP-MLIR/main/images/MLIRESP.png
 tags: [MLIR, Compilers, AI, ESP32]
@@ -54,7 +53,7 @@ Alas, that was indeed the case (sorta).
 
 [The ESP32S3 Technical Reference](https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf) actually does detail several vector SIMD operations and vector registers. These are part of their `PIE - Platform Instruction Extensions` which is a Espressif's marketing/engineering term for SIMD instructions similar to ARM's `NEON` and RISC-V's `RISC-V "V"`.
 
-![XtensaPIE](/blog/espmlir/esppie_doc.png)
+![XtensaPIE](./esppie_doc.png)
 
 While they are only capable of basic INT-8 arithmetic acceleration it isn't a complete lie I guess. However this isn't exactly great. 
 
