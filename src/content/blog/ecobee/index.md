@@ -3,7 +3,7 @@ title: Spotify on Thrift-Store Thermostat
 description: Getting root access just to install Spotify on a thermostat.
 longDescription: Getting root access to an EcoBee smart thermostat just to install spotify on it. 
 pubDate: 2026-10-14T12:30:00Z
-heroImage: ./Thermodeck.jpg
+heroImage: ./ecobee_nand_2.jpg
 tags: [U-Boot, ARM, UART, Linux]
 links:
     - { label: AlmostFrii NAND Reader, url: https://github.com/MCMANIRX/AlmostFrii}
