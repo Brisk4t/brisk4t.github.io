@@ -197,6 +197,20 @@ const { title, description = 'Brisk4t — portfolio, blog, and UI scrapbook.' } 
 		height: 0.75rem;
 		border-radius: 50%;
 	}
+	/* Plain > quotes: translucent grey panel so they stand out from body text.
+	   (GitHub-style [!NOTE] alerts render as divs and keep their own styling.) */
+	main article blockquote {
+		margin: 1em 0;
+		padding: 0.75rem 1rem;
+		background: rgba(128, 128, 128, 0.15);
+		border-left: 3px solid rgba(128, 128, 128, 0.5);
+	}
+	main article blockquote > :first-child {
+		margin-top: 0;
+	}
+	main article blockquote > :last-child {
+		margin-bottom: 0;
+	}
 	main article table {
 		display: block;
 		max-width: 100%;
